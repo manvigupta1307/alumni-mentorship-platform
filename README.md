@@ -60,3 +60,44 @@ No external libraries or frameworks are used.
 ---
 
 ## Project Structure
+alumni-mentorship-platform/
+│
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+
+
+---
+
+## Limitations
+
+- This is a frontend-only project.
+- No backend, database, or authentication is implemented.
+- All data is simulated using JavaScript and browser localStorage.
+
+---
+
+## Purpose
+
+This project was created as part of a recruitment assignment to showcase:
+- Frontend development fundamentals
+- Clean UI design
+- Logical flow of a mentorship system
+- Problem-solving and implementation approach
+
+---
+
+## Future Improvements
+
+- Backend integration (Node.js or Firebase)
+- User authentication
+- Real-time booking management
+- Role-based dashboards (Student, Mentor, Admin)
+
+---
+
+## Author
+
+Manvi Gupta  
+Frontend Development Enthusiast
