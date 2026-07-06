@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  ===========================================================================
+  ALUMNI BRIDGE — Alumni Mentorship Platform (Front-End Demo)
+  ===========================================================================
+  WHAT THIS IS
+  A single-page front-end prototype built for a recruitment task. It lets
+  students browse alumni mentors, request a mentoring session, ask questions
+  in an open forum, and view a simple admin dashboard.
+
+  TECH
+  Plain HTML5, CSS3 and vanilla JavaScript only. No frameworks, no build
+  tools, no external UI libraries. One Google Fonts import is used purely
+  for typography.
+
+  HOW "PAGES" WORK
+  There is no router and no server. The nav links toggle which <section>
+  is visible via a small amount of JavaScript (see script.js). Everything
+  lives in this one HTML file.
+
+  DATA & LIMITATIONS (IMPORTANT — READ BEFORE DEMOING)
+  - Mentor profiles are hard-coded in a JS array (script.js). There is no
+    database and no API.
+  - Booking requests are stored only in an in-memory JS array. They are
+    NOT saved anywhere permanent — refreshing the page clears them. This
+    mirrors the task brief, which asks only for simulated booking logic.
+  - Forum posts ARE persisted, but only in the browser's localStorage on
+    the current device/browser. Clearing site data will remove them.
+  - There is no authentication, no real email sending, and no server-side
+    validation. This project is intended to demonstrate front-end
+    structure and interaction patterns, not to be production-ready.
+  ===========================================================================
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alumni Bridge — Mentorship Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#" class="brand" data-nav="home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="26" height="26">
+          <path d="M20 4 L37 12 L20 20 L3 12 Z" fill="currentColor"/>
+          <path d="M11 16.5 V26 C11 29 15 32 20 32 C25 32 29 29 29 26 V16.5" fill="none" stroke="currentColor" stroke-width="2"/>
+          <line x1="34" y1="12" x2="34" y2="23" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </span>
+      Alumni Bridge
+    </a>
+    <nav class="main-nav" aria-label="Primary">
+      <button class="nav-link active" data-nav="home">Home</button>
+      <button class="nav-link" data-nav="mentors">Mentors</button>
+      <button class="nav-link" data-nav="forum">Forum</button>
+      <button class="nav-link" data-nav="dashboard">Dashboard</button>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===================== HOME ===================== -->
+  <section id="home" class="page active">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Class-to-class mentorship</p>
+        <h1>Alumni who've walked<br>the path, one session away.</h1>
+        <p class="hero-sub">Alumni Bridge connects current students with graduates working
+          across engineering, design, business and research — for honest,
+          one-on-one conversations about the road ahead.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-nav="mentors">Browse Mentors</button>
+          <button class="btn btn-ghost" data-nav="forum">Ask the Community</button>
+        </div>
+      </div>
+      <div class="hero-stats" id="heroStats">
+        <!-- filled dynamically by script.js -->
+      </div>
+    </div>
+
+    <div class="how-it-works">
+      <p class="eyebrow center">How a session comes together</p>
+      <div class="steps">
+        <div class="step">
+          <span class="step-dot">1</span>
+          <h3>Find a mentor</h3>
+          <p>Filter by domain and see who's currently available for new students.</p>
+        </div>
+        <div class="step">
+          <span class="step-dot">2</span>
+          <h3>Send a request</h3>
+          <p>Share a preferred date and a short note about what you'd like to discuss.</p>
+        </div>
+        <div class="step">
+          <span class="step-dot">3</span>
+          <h3>Hear back</h3>
+          <p>The mentor confirms directly and you take it from there — no middlemen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== MENTORS ===================== -->
+  <section id="mentors" class="page">
+    <div class="section-heading">
+      <p class="eyebrow">Mentor network</p>
+      <h2>Meet our alumni mentors</h2>
+      <p class="section-sub">Every mentor here has volunteered their time to support current students.</p>
+    </div>
+    <div class="mentor-grid" id="mentorGrid">
+      <!-- mentor cards injected by script.js -->
+    </div>
+  </section>
+
+  <!-- ===================== FORUM ===================== -->
+  <section id="forum" class="page">
+    <div class="section-heading">
+      <p class="eyebrow">Open forum</p>
+      <h2>Ask the community</h2>
+      <p class="section-sub">Post a question for mentors and fellow students. Visible to everyone browsing this site on your device.</p>
+    </div>
+
+    <div class="forum-layout">
+      <form class="card forum-form" id="forumForm">
+        <h3>Post a question</h3>
+        <label for="forumName">Your name</label>
+        <input type="text" id="forumName" name="forumName" placeholder="e.g. Priya Sharma" required>
+
+        <label for="forumQuestion">Your question</label>
+        <textarea id="forumQuestion" name="forumQuestion" rows="4" placeholder="What would you like to ask?" required></textarea>
+
+        <button type="submit" class="btn btn-primary">Post Question</button>
+        <p class="form-note" id="forumNote"></p>
+      </form>
+
+      <div class="forum-feed">
+        <div class="feed-header">
+          <h3>Recent questions</h3>
+          <span class="pill" id="forumCount">0</span>
+        </div>
+        <div id="forumFeed" class="feed-list">
+          <!-- forum posts injected by script.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DASHBOARD ===================== -->
+  <section id="dashboard" class="page">
+    <div class="section-heading">
+      <p class="eyebrow">Program overview</p>
+      <h2>Admin dashboard</h2>
+      <p class="section-sub">A quick snapshot of platform activity. Numbers update as you use the site in this session.</p>
+    </div>
+
+    <div class="stat-cards" id="dashboardStats">
+      <!-- stat cards injected by script.js -->
+    </div>
+
+    <div class="dashboard-lists">
+      <div class="card list-card">
+        <h3>Booking requests</h3>
+        <div id="dashboardBookings" class="list-body">
+          <!-- injected by script.js -->
+        </div>
+      </div>
+      <div class="card list-card">
+        <h3>Recent discussion posts</h3>
+        <div id="dashboardForum" class="list-body">
+          <!-- injected by script.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Alumni Bridge — a front-end demo built with HTML, CSS &amp; JavaScript. No data leaves your browser.</p>
+</footer>
+
+<!-- ===================== BOOKING MODAL ===================== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    <p class="eyebrow">Request a session</p>
+    <h3 id="modalTitle">with <span id="modalMentorName"></span></h3>
+
+    <form id="bookingForm">
+      <input type="hidden" id="bookingMentorId">
+
+      <label for="studentName">Your name</label>
+      <input type="text" id="studentName" placeholder="e.g. Arjun Mehta" required>
+
+      <label for="studentEmail">Email address</label>
+      <input type="email" id="studentEmail" placeholder="you@university.edu" required>
+
+      <label for="preferredDate">Preferred date</label>
+      <input type="date" id="preferredDate" required>
+
+      <label for="studentMessage">Short message</label>
+      <textarea id="studentMessage" rows="3" placeholder="What would you like to discuss?" required></textarea>
+
+      <button type="submit" class="btn btn-primary btn-block">Send Request</button>
+    </form>
+
+    <div class="success-banner" id="bookingSuccess">
+      <strong>Request sent.</strong>
+      <span id="bookingSuccessText"></span>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
